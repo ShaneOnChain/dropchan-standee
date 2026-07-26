@@ -81,8 +81,8 @@ function main() {
       color: new THREE.Color().setStyle(fill),
       roughness: 0.34,
       metalness: 0,
-      clearcoat: 0.7,
-      clearcoatRoughness: 0.3,
+      clearcoat: 1,
+      clearcoatRoughness: 0.16,
       side: THREE.DoubleSide,
       shadowSide: { back: THREE.BackSide, front: THREE.FrontSide, double: THREE.DoubleSide }[qs.get('ss') || 'back'],
       envMapIntensity: 0.7,
@@ -173,12 +173,12 @@ function main() {
     new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.72),
       metalness: 0,
-      roughness: 0.18,
+      roughness: 0.07,
       transparent: true,
-      opacity: 0.55,
-      clearcoat: 0.8,
-      clearcoatRoughness: 0.12,
-      envMapIntensity: 1.4,
+      opacity: 0.5,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 2,
     })
   );
   base.position.y = BASE_H / 2;
@@ -258,8 +258,9 @@ function main() {
   // ---- post: subtle bloom so the clearcoat glints --------------------------
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.12, 0.35, 1.35);
-  if (qs.get('bloom') === '1') composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.45, 0.55);
+  bloom.highPassUniforms['smoothWidth'].value = 2.5; // wide ramp: glint-weighted glow, no pop cliff, no full-body veil
+  if (qs.get('bloom') !== '0') composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const usePost = qs.get('post') !== '0';
 
