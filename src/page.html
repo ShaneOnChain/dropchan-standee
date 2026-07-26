@@ -51,6 +51,26 @@
   }
   .plate .row { color: var(--dim); line-height: 1.9; }
   .plate .row b { color: var(--ink); font-weight: 500; }
+  #pick { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  #pick label { color: var(--dim); white-space: nowrap; }
+  #tokin {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px; width: 6ch;
+    background: transparent; color: var(--indigo);
+    border: 0; border-bottom: 1px solid var(--line);
+    padding: 2px 1px; outline: none;
+  }
+  #tokin:focus { border-bottom-color: var(--indigo); }
+  #pick button {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    background: rgba(80, 80, 158, 0.14);
+    border: 1px solid var(--line); color: var(--dim);
+    border-radius: 999px; padding: 3px 10px 2px; cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  #pick button:hover, #pick button:focus-visible { color: var(--ink); border-color: var(--indigo); outline: none; }
+  #stat { color: var(--warm); font-size: 10px; letter-spacing: 0.06em; }
 
   /* layer rack &mdash; top right */
   .rack { right: 22px; top: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
@@ -107,6 +127,11 @@
   <div class="row mono">acrylic standee &middot; <span id="nsheets">8</span> sheets<br>
     extruded live from the on-chain SVG<br>
     issuer <b>rDropCHAN&hellip;WjnCnn</b> &middot; xrpl</div>
+  <form id="pick" class="row mono" autocomplete="off">
+    <label for="tokin">view #</label><input id="tokin" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="0-9999">
+    <button type="submit">load</button>
+    <span id="stat" role="status"></span>
+  </form>
 </header>
 
 <nav class="hud rack" aria-label="acrylic sheets, back to front">

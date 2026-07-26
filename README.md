@@ -19,7 +19,7 @@ The [dropchan rich list](https://9913b505.xrplclaw.com/site/dropchan/) was built
 ```bash
 git clone https://github.com/ShaneOnChain/dropchan-standee
 cd dropchan-standee
-./build.sh          # installs deps, bundles everything into one HTML file
+./build.sh          # Node 18+ only — installs deps, bundles everything into one HTML file
 open dist/test.html # or: npm start → http://localhost:8297/test.html
 ```
 
@@ -27,15 +27,29 @@ No server required — the build is a single self-contained HTML file (three.js 
 
 ## Use your own dropchan
 
+Type a token number into the **view #** box on the page, or link straight to one:
+
+```
+?token=1145
+```
+
+The SVG is fetched from IPFS at runtime (three gateway fallbacks). If a token's art
+doesn't survive extrusion (a few rares won't), the current standee stays put and you
+get a small error instead.
+
+To change the *baked-in default* (the token that renders before any fetch, and the
+only one available offline):
+
 ```bash
 ./scripts/fetch-token.sh 42   # fetches #42's SVG from IPFS, rebuilds
 ```
 
-The whole collection shares one IPFS image directory, so any token number works. Default token is #7502.
+Default token is #7502.
 
 ## Controls and URL params
 
 - Drag to spin, scroll to zoom. Hover a sheet chip to pop that layer forward.
+- `?token=<n>` load any token &middot; `?basev=glass|frost|onyx|deep|bright` base material &middot; `?bloomv=ramp|strong|off` glow
 - `?explode=1` start exploded · `?spin=0` disable autorotate · `?az=<deg>&d=<dist>` camera angle/distance · `?fade=0` skip the intro fade (use this for headless screenshots — they otherwise capture mid-fade) · `?gl=1` show the GL renderer
 
 ## How it works
