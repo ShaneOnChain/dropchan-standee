@@ -59,7 +59,7 @@ function main() {
   if ('environmentIntensity' in scene) scene.environmentIntensity = 0.28;
 
   const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 10, 6000);
-  const azDeg = parseFloat(qs.get('az') || '-21');
+  const azDeg = parseFloat(qs.get('az') || '32'); // hero angle: lamp streak refracts through the base bevel
   const sph = new THREE.Spherical(parseFloat(qs.get('d') || '1060'), 1.19, THREE.MathUtils.degToRad(azDeg));
   camera.position.setFromSpherical(sph).add(new THREE.Vector3(0, 275, 0));
 
