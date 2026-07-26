@@ -81,8 +81,8 @@ function main() {
       color: new THREE.Color().setStyle(fill),
       roughness: 0.34,
       metalness: 0,
-      clearcoat: 1,
-      clearcoatRoughness: 0.16,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.3,
       side: THREE.DoubleSide,
       shadowSide: { back: THREE.BackSide, front: THREE.FrontSide, double: THREE.DoubleSide }[qs.get('ss') || 'back'],
       envMapIntensity: 0.7,
@@ -171,17 +171,14 @@ function main() {
   const base = new THREE.Mesh(
     new RoundedBoxGeometry(baseW, BASE_H, baseD, 4, 9),
     new THREE.MeshPhysicalMaterial({
-      color: 0xdfe2f2,
+      color: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.72),
       metalness: 0,
-      roughness: 0.02,
-      transmission: 1,
-      thickness: 44,
-      ior: 1.49,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      attenuationDistance: 220,
-      attenuationColor: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.35),
-      envMapIntensity: 2,
+      roughness: 0.18,
+      transparent: true,
+      opacity: 0.55,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: 1.4,
     })
   );
   base.position.y = BASE_H / 2;
@@ -262,7 +259,7 @@ function main() {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.12, 0.35, 1.35);
-  if (qs.get('bloom') !== '0') composer.addPass(bloom);
+  if (qs.get('bloom') === '1') composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const usePost = qs.get('post') !== '0';
 
