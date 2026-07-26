@@ -35,7 +35,7 @@
     text-transform: uppercase;
   }
 
-  /* placard — bottom left */
+  /* placard &mdash; bottom left */
   .plate { left: 26px; bottom: 22px; max-width: 340px; }
   .plate h1 {
     margin: 0 0 6px;
@@ -52,7 +52,7 @@
   .plate .row { color: var(--dim); line-height: 1.9; }
   .plate .row b { color: var(--ink); font-weight: 500; }
 
-  /* layer rack — top right */
+  /* layer rack &mdash; top right */
   .rack { right: 22px; top: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
   .rack .label { color: var(--dim); margin-bottom: 3px; }
   .chip, #explode {
@@ -79,7 +79,7 @@
   #explode:hover, #explode:focus-visible { background: rgba(120, 90, 50, 0.38); outline: none; }
   #explode[aria-pressed="true"] { color: var(--ground); background: var(--warm); border-color: var(--warm); }
 
-  /* hint — bottom right */
+  /* hint &mdash; bottom right */
   .hint { right: 26px; bottom: 24px; color: var(--dim); }
 
   #fallback {
@@ -101,26 +101,26 @@
 <div id="stage"><canvas id="c"></canvas></div>
 
 <header class="hud plate">
-  <h1>dropchan <span class="num">#297</span>
-    <span class="tag" title="lsfMutable is set on-chain — the issuer can rewrite this art at any time via NFTokenModify">mutable</span>
+  <h1>dropchan <span class="num">#7502</span>
+    <span class="tag" title="lsfMutable is set on-chain &mdash; the issuer can rewrite this art at any time via NFTokenModify">mutable</span>
   </h1>
-  <div class="row mono">acrylic standee · <span id="nsheets">8</span> sheets<br>
+  <div class="row mono">acrylic standee &middot; <span id="nsheets">8</span> sheets<br>
     extruded live from the on-chain SVG<br>
-    issuer <b>rDropCHAN…WjnCnn</b> · xrpl</div>
+    issuer <b>rDropCHAN&hellip;WjnCnn</b> &middot; xrpl</div>
 </header>
 
 <nav class="hud rack" aria-label="acrylic sheets, back to front">
-  <span class="label mono">sheets · back → front</span>
+  <span class="label mono">sheets &middot; back &rarr; front</span>
   <button id="explode" type="button" aria-pressed="false">exploded view</button>
   <div id="chips" style="display:contents"></div>
 </nav>
 
-<div class="hud hint mono">drag to spin · scroll to zoom</div>
+<div class="hud hint mono">drag to spin &middot; scroll to zoom</div>
 
 <div id="fallback" hidden>
   <div>
-    <div style="font-size:40px">💧</div>
-    <p>this needs WebGL — try a desktop browser</p>
+    <div style="font-size:40px">&#128167;</div>
+    <p>this needs WebGL &mdash; try a desktop browser</p>
     <p class="why"></p>
   </div>
 </div>

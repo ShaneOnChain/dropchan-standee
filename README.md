@@ -31,7 +31,7 @@ No server required — the build is a single self-contained HTML file (three.js 
 ./scripts/fetch-token.sh 42   # fetches #42's SVG from IPFS, rebuilds
 ```
 
-The whole collection shares one IPFS image directory, so any token number works. Default token is #297.
+The whole collection shares one IPFS image directory, so any token number works. Default token is #7502.
 
 ## Controls and URL params
 
