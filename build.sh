@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # dropchan-standee: bundle + assemble self-contained artifact.html / test.html
 set -e
 cd "$(dirname "$0")"
