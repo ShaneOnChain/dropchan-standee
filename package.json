@@ -1,0 +1,15 @@
+{
+  "name": "dropchan-standee",
+  "version": "1.0.0",
+  "description": "dropchan NFTs as 3D layered acrylic standees — three.js extrusion of the collection's on-chain layered SVG",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "./build.sh",
+    "start": "python3 -m http.server 8297 -d dist"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "three": "^0.185.1"
+  }
+}
